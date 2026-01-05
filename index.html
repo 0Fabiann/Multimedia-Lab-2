@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #111;
+}
+
+#keyboard {
+  background-color: #2b2b2b;
+  border: 1px solid #000;
+  padding: 60px 20px 30px 20px;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+  width: min(92vw, 1200px);
+}
+
+#keypad {
+  display: flex;
+  width: 100%;
+  background: transparent;
+  border-radius: 12px;
+  overflow: visible;
+}
+
+.whiteKey,
+.blackKey {
+  position: relative;              
+  user-select: none;
+  cursor: pointer;
+  transition: background-color 0.1s ease, box-shadow 0.1s ease, transform 0.1s ease;
+}
+
+.whiteKey {
+  flex: 1 1 0;
+  height: 240px;
+  min-width: 30px;
+  background-color: white;
+  border: 1px solid black;
+  border-radius: 0 0 10px 10px;
+  box-shadow: inset 0 -6px 10px rgba(0,0,0,0.18);
+}
+
+.blackKey {
+  height: 140px;
+  width: 24px;
+  background-color: black;
+  border: 1px solid black;
+  margin: 0 -13px;
+  z-index: 2;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 6px 10px rgba(0,0,0,0.35);
+}
+
+.whiteKey:hover {
+  background-color: #f0f0f0;
+  box-shadow: inset 0 -2px 6px rgba(0,0,0,0.28);
+  transform: translateY(1px);
+}
+
+.blackKey:hover {
+  background-color: #333;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+  transform: translateY(1px);
+}
+
+.whiteKey:active,
+.blackKey:active {
+  transform: translateY(2px);
+}
+
+.whiteKey::after,
+.blackKey::after {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  font-family: Arial, sans-serif;
+  opacity: 0.75;
+}
+
+.whiteKey::after {
+  bottom: 8px;
+  color: #111;
+}
+
+.blackKey::after {
+  bottom: 10px;
+  color: #eee;
+  opacity: 0.85;
+}
+
+#keypad > :nth-child(1)::after { content: "C"; }
+#keypad > :nth-child(2)::after { content: "C#"; }
+#keypad > :nth-child(3)::after { content: "D"; }
+#keypad > :nth-child(4)::after { content: "Eb"; }
+#keypad > :nth-child(5)::after { content: "E"; }
+#keypad > :nth-child(6)::after { content: "F"; }
+#keypad > :nth-child(7)::after { content: "F#"; }
+#keypad > :nth-child(8)::after { content: "G"; }
+#keypad > :nth-child(9)::after { content: "G#"; }
+#keypad > :nth-child(10)::after { content: "A"; }
+#keypad > :nth-child(11)::after { content: "Bb"; }
+#keypad > :nth-child(12)::after { content: "B"; }
+
+#keypad > :nth-child(13)::after { content: "C"; }
+#keypad > :nth-child(14)::after { content: "C#"; }
+#keypad > :nth-child(15)::after { content: "D"; }
+#keypad > :nth-child(16)::after { content: "Eb"; }
+#keypad > :nth-child(17)::after { content: "E"; }
+#keypad > :nth-child(18)::after { content: "F"; }
+#keypad > :nth-child(19)::after { content: "F#"; }
+#keypad > :nth-child(20)::after { content: "G"; }
+#keypad > :nth-child(21)::after { content: "G#"; }
+#keypad > :nth-child(22)::after { content: "A"; }
+#keypad > :nth-child(23)::after { content: "Bb"; }
+#keypad > :nth-child(24)::after { content: "B"; }
+
+#keypad > :nth-child(25)::after { content: "C"; }
+#keypad > :nth-child(26)::after { content: "C#"; }
+#keypad > :nth-child(27)::after { content: "D"; }
+#keypad > :nth-child(28)::after { content: "Eb"; }
+#keypad > :nth-child(29)::after { content: "E"; }
+#keypad > :nth-child(30)::after { content: "F"; }
+#keypad > :nth-child(31)::after { content: "F#"; }
+#keypad > :nth-child(32)::after { content: "G"; }
+#keypad > :nth-child(33)::after { content: "G#"; }
+#keypad > :nth-child(34)::after { content: "A"; }
+#keypad > :nth-child(35)::after { content: "Bb"; }
+#keypad > :nth-child(36)::after { content: "B"; }
+
+#keypad > :nth-child(37)::after { content: "C"; }
+#keypad > :nth-child(38)::after { content: "C#"; }
+#keypad > :nth-child(39)::after { content: "D"; }
+#keypad > :nth-child(40)::after { content: "Eb"; }
+#keypad > :nth-child(41)::after { content: "E"; }
+#keypad > :nth-child(42)::after { content: "F"; }
+#keypad > :nth-child(43)::after { content: "F#"; }
+#keypad > :nth-child(44)::after { content: "G"; }
+#keypad > :nth-child(45)::after { content: "G#"; }
+#keypad > :nth-child(46)::after { content: "A"; }
+#keypad > :nth-child(47)::after { content: "Bb"; }
+#keypad > :nth-child(48)::after { content: "B"; }
+
+#keypad > :nth-child(49)::after { content: "C"; }
+#keypad > :nth-child(50)::after { content: "C#"; }
+#keypad > :nth-child(51)::after { content: "D"; }
+#keypad > :nth-child(52)::after { content: "Eb"; }
+#keypad > :nth-child(53)::after { content: "E"; }
+#keypad > :nth-child(54)::after { content: "F"; }
+#keypad > :nth-child(55)::after { content: "F#"; }
+#keypad > :nth-child(56)::after { content: "G"; }
+#keypad > :nth-child(57)::after { content: "G#"; }
+#keypad > :nth-child(58)::after { content: "A"; }
+#keypad > :nth-child(59)::after { content: "Bb"; }
+#keypad > :nth-child(60)::after { content: "B"; }
+#keypad > :nth-child(61)::after { content: "C"; }
+    </style>
+</head>
+<body>
+    <div id="keyboard">
+        <div id="keypad">            
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>
+            <div class="whiteKey"></div>            
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>            
+            <div class="whiteKey"></div>
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>
+            <div class="whiteKey"></div>            
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>            
+            <div class="whiteKey"></div>
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>
+            <div class="whiteKey"></div>            
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>            
+            <div class="whiteKey"></div>
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>
+            <div class="whiteKey"></div>            
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>            
+            <div class="whiteKey"></div>
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>
+            <div class="whiteKey"></div>            
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>
+            <div class="whiteKey"></div>
+            <div class="blackKey"></div>            
+            <div class="whiteKey"></div>                       
+            <div class="whiteKey"></div>
+        </div>
+    </div>
+</body>
+</html>
